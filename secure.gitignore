@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Databases & uploads (don't push these)
+*.db
+uploads/
+
+# ML model (optional to keep private)
+models/*.joblib
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
+.idea/

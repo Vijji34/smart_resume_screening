@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <img src="resumelogo" alt="">
+        <h1>Welcome to Dashboard</h1>
+        <a href="{{ url_for('profile') }}">Profile</a> | 
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    <div class="main">
+        <form class="main1" method="POST" enctype="multipart/form-data">
+            <form method="POST" enctype="multipart/form-data">
+    
+    <label class="c1" for="resume">Upload Resume:</label>
+    <input type="file" name="resume" required>
+
+    <label class="c1" for="field">Select Field:</label>
+    <select name="field" required>
+        <option value="fullstack">Full Stack</option>
+        <option value="machinelearning">Machine Learning</option>
+        <option value="datascience">Data Science</option>
+        <option value="devops">DevOps</option>
+    </select>
+
+    <button type="submit">Analyze</button>
+</form>
+
+{% if prediction %}
+    <h3>Prediction: {{ prediction }}</h3>
+{% endif %}
+
+{% if rating %}
+    <h3>Rating: {{ rating }}/10</h3>
+{% endif %}
+
+{% if suggestions %}
+    <h3>Suggestions:</h3>
+    <ul>
+        {% for s in suggestions %}
+            <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+            
+    
+</body>
+</html>
